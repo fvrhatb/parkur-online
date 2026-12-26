@@ -1,0 +1,15 @@
+{
+  "name": "Parkur Online",
+  "short_name": "Parkur",
+  "description": "Tarayıcıda oynanan 3D parkur yarışı.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#9fdcff",
+  "theme_color": "#3fa9f5",
+  "icons": [
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

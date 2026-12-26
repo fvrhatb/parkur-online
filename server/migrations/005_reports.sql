@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS reports (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  reporter_id INT UNSIGNED NULL,
+  reporter_name VARCHAR(24) NULL,
+  target_id INT UNSIGNED NULL,
+  target_name VARCHAR(24) NOT NULL,
+  reason ENUM('name','cheat','abuse') NOT NULL,
+  room_code CHAR(5) CHARACTER SET ascii NOT NULL,
+  map_id VARCHAR(16) CHARACTER SET ascii NOT NULL,
+  info VARCHAR(160) NULL,
+  status ENUM('open','done') NOT NULL DEFAULT 'open',
+  handled_by INT UNSIGNED NULL,
+  handled_at DATETIME(3) NULL,
+  created_at DATETIME(3) NOT NULL,
+  KEY ix_open (status, id),
+  KEY ix_target (target_id, status),
+  KEY ix_reporter (reporter_id, target_id),
+  CONSTRAINT fk_rep1 FOREIGN KEY (reporter_id) REFERENCES users (id) ON DELETE SET NULL,
+  CONSTRAINT fk_rep2 FOREIGN KEY (target_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

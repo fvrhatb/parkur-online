@@ -1,0 +1,66 @@
+appId: online.parkur.app
+productName: Parkur Online
+copyright: Parkur Online
+asar: true
+compression: normal
+npmRebuild: false
+electronLanguages: [tr, en-US]
+files:
+  - "*.js"
+  - "!yayin.js"
+  - "!hazirla.js"
+  - package.json
+  - yerel/**
+  - simge/**
+  - "!cikti"
+  - "!kurulum"
+  - "!kaynak"
+  # Yalnızca C kaynakları dışarıda kalır; .cjs dosyaları çalışırken gerekir
+  - "!node_modules/koffi/{doc,vendor}/**"
+  - "!node_modules/koffi/**/*.{cc,hh,h,inc,S,asm,md,d.ts}"
+  - from: cikti/ayar
+    to: .
+    filter: [ayar.json]
+extraResources:
+  - from: cikti/ayar/Kaldir.exe
+    to: Kaldir.exe
+protocols:
+  - name: Parkur Online
+    schemes: [parkuronline]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+win:
+  icon: simge/simge.png
+  executableName: Parkur Online
+  verifyUpdateCodeSignature: false
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: ParkurOnline-${version}.${ext}
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Parkur Online
+  installerLanguages: [tr_TR]
+  language: "1055"
+  uninstallDisplayName: Parkur Online
+  differentialPackage: true
+  include: kur.nsh
+appx:
+  artifactName: ParkurOnline-${version}.${ext}
+  applicationId: ParkurOnline
+  displayName: Parkur Online
+  # Bu üç değer Partner Center'da ad ayırtınca verilir (Ürün kimliği sayfası)
+  identityName: ParkurOnline
+  publisher: CN=00000000-0000-0000-0000-000000000000
+  publisherDisplayName: Parkur Online
+  backgroundColor: "#4db5f7"
+  languages: [tr-TR]
+  minVersion: 10.0.17763.0
+  maxVersionTested: 10.0.26100.0
+toolsets:
+  winCodeSign: "1.1.0"

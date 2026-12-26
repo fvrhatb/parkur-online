@@ -1,0 +1,97 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  google_sub VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  nick VARCHAR(14) NULL,
+  tag CHAR(4) CHARACTER SET ascii NULL,
+  nick_changed_at DATETIME(3) NULL,
+  color TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  hat VARCHAR(24) NULL,
+  pattern VARCHAR(24) NULL,
+  face VARCHAR(24) NULL,
+  plate VARCHAR(24) NULL,
+  coins INT UNSIGNED NOT NULL DEFAULT 0,
+  crowns INT UNSIGNED NOT NULL DEFAULT 0,
+  races INT UNSIGNED NOT NULL DEFAULT 0,
+  finishes INT UNSIGNED NOT NULL DEFAULT 0,
+  podiums INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME(3) NOT NULL,
+  seen_at DATETIME(3) NOT NULL,
+  UNIQUE KEY uq_sub (google_sub),
+  UNIQUE KEY uq_nick (nick, tag),
+  KEY ix_crowns (crowns)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  KEY ix_exp (expires_at),
+  CONSTRAINT fk_sess FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS race_results (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  race_id CHAR(36) CHARACTER SET ascii NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  map_id VARCHAR(16) CHARACTER SET ascii NOT NULL,
+  place TINYINT UNSIGNED NOT NULL,
+  racers TINYINT UNSIGNED NOT NULL,
+  time_ms INT UNSIGNED NULL,
+  crowns TINYINT UNSIGNED NOT NULL,
+  coins SMALLINT UNSIGNED NOT NULL,
+  created_at DATETIME(3) NOT NULL,
+  UNIQUE KEY uq_race (race_id, user_id),
+  KEY ix_week (created_at, crowns, user_id),
+  CONSTRAINT fk_race FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS map_bests (
+  map_id VARCHAR(16) CHARACTER SET ascii NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  time_ms INT UNSIGNED NOT NULL,
+  created_at DATETIME(3) NOT NULL,
+  PRIMARY KEY (map_id, user_id),
+  KEY ix_time (map_id, time_ms),
+  CONSTRAINT fk_best FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS wallet_tx (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  delta INT NOT NULL,
+  source VARCHAR(16) CHARACTER SET ascii NOT NULL,
+  ref VARCHAR(64) CHARACTER SET ascii NOT NULL,
+  created_at DATETIME(3) NOT NULL,
+  UNIQUE KEY uq_ref (user_id, source, ref),
+  KEY ix_day (user_id, source, created_at),
+  CONSTRAINT fk_wallet FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS inventory (
+  user_id INT UNSIGNED NOT NULL,
+  item_id VARCHAR(24) CHARACTER SET ascii NOT NULL,
+  source VARCHAR(16) CHARACTER SET ascii NOT NULL,
+  created_at DATETIME(3) NOT NULL,
+  PRIMARY KEY (user_id, item_id),
+  CONSTRAINT fk_inv FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS quest_progress (
+  user_id INT UNSIGNED NOT NULL,
+  day CHAR(10) CHARACTER SET ascii NOT NULL,
+  quest_id VARCHAR(24) CHARACTER SET ascii NOT NULL,
+  progress SMALLINT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, day, quest_id),
+  CONSTRAINT fk_quest FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS friendships (
+  user_id INT UNSIGNED NOT NULL,
+  other_id INT UNSIGNED NOT NULL,
+  status ENUM('pending','friend','blocked') NOT NULL,
+  created_at DATETIME(3) NOT NULL,
+  PRIMARY KEY (user_id, other_id),
+  KEY ix_other (other_id, status),
+  CONSTRAINT fk_fr1 FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_fr2 FOREIGN KEY (other_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

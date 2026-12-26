@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows uygulaması | Parkur Online</title>
+  <meta name="description" content="Parkur Online'ı kendi penceresinde oyna: bildirimler, ekran görüntüsü, kare hızı ayarı ve Discord durumu.">
+  <link rel="icon" href="/simge-192.png">
+  <link rel="stylesheet" href="/ortak.css"><link rel="stylesheet" href="/sayfa.css">
+</head>
+<body>
+  <main class="page">
+    <p><a href="/">Tarayıcıda oyna</a></p>
+    <header class="glass">
+      <img src="/simge-192.png" alt="" width="110" height="110">
+      <div>
+        <h1>Parkur Online, Windows uygulaması</h1>
+        <div class="get" id="get"><p class="sub">Sürüm aranıyor…</p></div>
+      </div>
+    </header>
+    <section class="glass">
+      <h2>Tarayıcıda olmayanlar</h2>
+      <ul>
+        <li>Kendi penceresinde açılır, tarayıcındaki sekme ve eklentilerden etkilenmez.</li>
+        <li>Arkadaşın çağırınca, mektup gelince ve turnuva başlarken Windows bildirimi gelir.</li>
+        <li>Kare hızı sınırı, Ultra görüntü ve F12 ile ekran görüntüsü vardır.</li>
+        <li>En iyi anların istersen Videolar klasörüne kaydedilir.</li>
+        <li>Discord profilinde oynadığın görünür, istemezsen kapatırsın.</li>
+        <li>Hesabınla ilk girişte DJ kulaklığı hediye.</li>
+      </ul>
+    </section>
+    <section class="glass" id="warn">
+      <h2>Windows uyarı gösterirse</h2>
+      <p>Uygulamanın ücretli bir imza sertifikası yok, bu yüzden Windows ilk açılışta tanımadığını söyler. Dosyayı bu sayfadan indirdiysen şu iki adımla kurulur:</p>
+      <div class="win" aria-hidden="true">
+        <div><b>Windows kişisel bilgisayarınızı korudu</b>Tanınmayan bir uygulamanın başlatılması engellendi.<br><u class="here">Ek bilgi</u><i>Çalıştırma</i></div>
+        <div><b>Windows kişisel bilgisayarınızı korudu</b>Uygulama: Parkur Online<br>Yayımcı: Bilinmeyen yayımcı<i class="here">Yine de çalıştır</i></div>
+      </div>
+      <ol><li>"Ek bilgi" yazısına tıkla.</li><li>"Yine de çalıştır" düğmesine bas.</li></ol>
+      <p class="sub" id="sac">Akıllı Uygulama Denetimi açık bilgisayarlarda bu düğme çıkmayabilir. O zaman oyunu tarayıcıda oyna, Windows korumanı kapatma.</p>
+    </section>
+    <section class="glass">
+      <h2>Gerekenler</h2>
+      <p>64 bit Windows 10 ya da 11 ve internet bağlantısı. Daha eski ve 32 bit bilgisayarlarda oyunu tarayıcıda oynayabilirsin.</p>
+      <p id="sum" hidden></p>
+    </section>
+  </main>
+  <script type="module">
+    const get = document.getElementById('get'), el = (t, c, s) => { const e = document.createElement(t); e.className = c; e.textContent = s; return e; };
+    let a = null;
+    try { a = (await (await fetch('/api/config')).json()).app; } catch { /* aşağıda yazar */ }
+    if (!a) get.replaceChildren(el('p', '', 'Uygulama henüz yayınlanmadı. Şimdilik oyunu tarayıcıda oynayabilirsin.'));
+    else {
+      const d = el('a', 'btn big', 'İndir'); d.href = '/indir/' + a.file;
+      get.replaceChildren(d, el('span', 'sub', `Sürüm ${a.version}, ${Math.round(a.size / 1048576)} MB`));
+      if (a.store) {
+        const s = el('a', 'btn second', 'Microsoft Store\'dan yükle'); s.href = a.store; get.insertBefore(s, get.lastChild);
+        document.getElementById('sac').textContent = 'Uyarı görmek istemezsen Microsoft Store sürümünü yükle, aynı oyundur.';
+      }
+      const p = document.getElementById('sum'); p.hidden = false; p.className = 'sum'; p.textContent = `SHA-256: ${a.sha256}`;
+    }
+  </script>
+</body>
+</html>

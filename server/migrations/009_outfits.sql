@@ -1,0 +1,9 @@
+-- Kayıtlı kostümler: üye başına üç yer
+CREATE TABLE IF NOT EXISTS outfits (
+  user_id INT UNSIGNED NOT NULL,
+  slot TINYINT UNSIGNED NOT NULL,
+  color TINYINT UNSIGNED NOT NULL,
+  look VARCHAR(500) CHARACTER SET ascii NOT NULL,
+  PRIMARY KEY (user_id, slot),
+  CONSTRAINT fk_outfit FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

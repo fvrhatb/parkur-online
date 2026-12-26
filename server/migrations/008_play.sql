@@ -1,0 +1,49 @@
+CREATE TABLE IF NOT EXISTS ranks (
+  user_id INT UNSIGNED NOT NULL,
+  season CHAR(7) CHARACTER SET ascii NOT NULL,
+  points INT UNSIGNED NOT NULL DEFAULT 0,
+  games INT UNSIGNED NOT NULL DEFAULT 0,
+  wins INT UNSIGNED NOT NULL DEFAULT 0,
+  paid TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, season),
+  KEY idx_ranks (season, points),
+  CONSTRAINT fk_ranks FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rank_games (
+  show_id CHAR(36) CHARACTER SET ascii NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  place TINYINT UNSIGNED NOT NULL,
+  players TINYINT UNSIGNED NOT NULL,
+  delta SMALLINT NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (show_id, user_id),
+  KEY idx_rank_games (user_id, created_at),
+  CONSTRAINT fk_rank_games FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS tournaments (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(40) NOT NULL,
+  starts_at DATETIME NOT NULL,
+  ends_at DATETIME NOT NULL,
+  best TINYINT UNSIGNED NOT NULL,
+  prizes VARCHAR(500) NOT NULL,
+  state VARCHAR(10) CHARACTER SET ascii NOT NULL DEFAULT 'open',
+  created_at DATETIME NOT NULL,
+  KEY idx_tournaments (state, starts_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS tournament_scores (
+  tour_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  show_id CHAR(36) CHARACTER SET ascii NOT NULL,
+  score SMALLINT UNSIGNED NOT NULL,
+  place TINYINT UNSIGNED NOT NULL,
+  players TINYINT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (tour_id, user_id, show_id),
+  KEY idx_tour_user (user_id),
+  CONSTRAINT fk_tour FOREIGN KEY (tour_id) REFERENCES tournaments (id) ON DELETE CASCADE,
+  CONSTRAINT fk_tour_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

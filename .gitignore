@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+*.zip
+/indir/
+masaustu/cikti/
+masaustu/yerel/
+masaustu/simge/
+*.pem
+.claude/settings.local.json
+/tanitim/

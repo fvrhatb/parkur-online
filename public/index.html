@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="surum" content="%SURUM%">
+  <title>Parkur Online</title>
+  <meta name="description" content="Arkadaşlarınla tarayıcıda oynanan 3D parkur yarışı. İndirme yok, üyelik şart değil.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parkur Online">
+  <meta property="og:title" content="Parkur Online: koş, zıpla, tacı kap">
+  <meta property="og:description" content="Arkadaşlarınla tarayıcıda oynanan 3D parkur yarışı. İndirme yok, bağlantıya dokun ve oyna.">
+  <meta property="og:url" content="%ADRES%/">
+  <meta property="og:image" content="%ADRES%/kapak.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Renkli karakterler parkurda yarışıyor">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="%ADRES%/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="simge-192.png">
+  <meta name="theme-color" content="#3fa9f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='2' width='18' height='28' rx='9' fill='%23ff5d8f'/%3E%3Cellipse cx='16' cy='12' rx='6.5' ry='5.5' fill='%23fffaf0'/%3E%3Ccircle cx='13.6' cy='12' r='1.5' fill='%232b1b4d'/%3E%3Ccircle cx='18.4' cy='12' r='1.5' fill='%232b1b4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="boot.css">
+  <link rel="preload" href="/vendor/font/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three-addons/" } }
+  </script>
+</head>
+<body data-screen="menu">
+  <div id="boot">
+    <div class="sky"><b></b></div><div class="sky near"><b></b></div>
+    <svg class="logo" viewBox="0 0 520 220" role="img" aria-label="Parkur Online"><text x="260" y="98">Parkur</text><text x="260" y="196">Online</text></svg>
+    <div class="floor" aria-hidden="true"><div class="tiles"><b></b></div><div class="edge"></div>
+      <div class="run"><div class="bars"><i style="--n:-3"></i><i style="--n:-2"></i><i style="--n:-1"></i><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></div>
+      <div class="shade" style="--x:-118"></div>
+      <div class="bean" style="--x:-118;--c:#3f8cff;--dark:#2563c9"><div class="bob"><i></i><u></u><u></u><svg viewBox="0 0 96 132"><rect x="19" y="26" width="58" height="98" rx="29" fill="#3f8cff"/><path d="M19 90V95a29 29 0 0 0 58 0V90a29 26 0 0 1-58 0" fill="#2563c9" opacity=".45"/><ellipse cx="33" cy="52" rx="6" ry="15" fill="#fff" opacity=".28"/><ellipse cx="59" cy="60" rx="21" ry="15" fill="#fffaf0"/><ellipse cx="54" cy="60" rx="4" ry="6.5" fill="#2b1b4d"/><ellipse cx="68" cy="60" rx="4" ry="6.5" fill="#2b1b4d"/><circle cx="55.5" cy="57" r="1.5" fill="#fff"/><circle cx="69.5" cy="57" r="1.5" fill="#fff"/><path d="M20 42a28 25 0 0 1 56 0q-28-8-56 0" fill="#ef3d4e"/><path d="M58 38q28-3 32 7-14 4-32-2" fill="#c42236"/><circle cx="48" cy="18" r="4" fill="#fff"/></svg><i></i></div></div>
+      <div class="shade" style="--x:0"></div>
+      <div class="bean" style="--x:0;--c:#ffc928;--dark:#d99a00"><div class="bob"><i></i><u></u><u></u><svg viewBox="0 0 96 132"><rect x="19" y="26" width="58" height="98" rx="29" fill="#ffc928"/><path d="M19 90V95a29 29 0 0 0 58 0V90a29 26 0 0 1-58 0" fill="#d99a00" opacity=".45"/><ellipse cx="33" cy="52" rx="6" ry="15" fill="#fff" opacity=".28"/><ellipse cx="59" cy="60" rx="21" ry="15" fill="#fffaf0"/><ellipse cx="54" cy="60" rx="4" ry="6.5" fill="#2b1b4d"/><ellipse cx="68" cy="60" rx="4" ry="6.5" fill="#2b1b4d"/><circle cx="55.5" cy="57" r="1.5" fill="#fff"/><circle cx="69.5" cy="57" r="1.5" fill="#fff"/><path d="M34 33 48 0l14 33q-14 6-28 0" fill="#a06bff"/><path d="M39.5 20.5 56 19l3 7-22 2" fill="#fff" opacity=".7"/><circle cx="48" cy="2" r="6" fill="#ff5d8f"/></svg><i></i></div></div>
+      <div class="shade" style="--x:118"></div>
+      <div class="bean" style="--x:118;--c:#ff5d8f;--dark:#d13a6c"><div class="bob"><i></i><u></u><u></u><svg viewBox="0 0 96 132"><rect x="19" y="26" width="58" height="98" rx="29" fill="#ff5d8f"/><path d="M19 90V95a29 29 0 0 0 58 0V90a29 26 0 0 1-58 0" fill="#d13a6c" opacity=".45"/><ellipse cx="33" cy="52" rx="6" ry="15" fill="#fff" opacity=".28"/><ellipse cx="59" cy="60" rx="21" ry="15" fill="#fffaf0"/><ellipse cx="54" cy="60" rx="4" ry="6.5" fill="#2b1b4d"/><ellipse cx="68" cy="60" rx="4" ry="6.5" fill="#2b1b4d"/><circle cx="55.5" cy="57" r="1.5" fill="#fff"/><circle cx="69.5" cy="57" r="1.5" fill="#fff"/><path d="M28 30 24 6l12 11L48 1l12 16L72 6l-4 24q-20 7-40 0" fill="#ffd93d" stroke="#d19a00" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="24" r="4" fill="#ff5d8f"/><circle cx="34" cy="23" r="3" fill="#3fa9f5"/><circle cx="62" cy="23" r="3" fill="#3fa9f5"/></svg><i></i></div></div></div></div>
+    <div class="prog"><div class="rail" role="progressbar" aria-label="Oyun yükleniyor" aria-valuemin="0" aria-valuemax="100"><div class="fill"><b></b></div></div><p id="bootTip">Yükleniyor</p><a href="/">Uzun sürdü, yeniden dene</a></div>
+  </div>
+  <script>
+    // Çubuk: inen dosyalar %70'e kadar, kalanını main.js ilerletir. FILES: açılışta inen betik sayısı (yaklaşık yeter).
+    (() => {
+      const boot = document.getElementById('boot'), rail = boot.querySelector('.rail'), fill = boot.querySelector('.fill'), FILES = 68;
+      const tips = ['Mağazadaki parçaları almadan önce karakterinde deneyebilirsin.', 'Arkadaşlarınla oynamak için oda kur, kodunu gönder.', 'İlk kez mi oynuyorsun? Alıştırma sana bütün hareketleri öğretir.', 'Mağazanın vitrini her gece yenilenir.', 'Süre yarışında kendi en iyi koşunla yarışırsın.', 'Yalnızsan botlar odayı doldurur, beklemeden oynarsın.'];
+      document.getElementById('bootTip').textContent = tips[Math.floor(Math.random() * tips.length)];
+      let at = 0;
+      window.bootStep = (p) => { if (p <= at) return; at = p; fill.style.transform = `translateX(${p - 100}%)`; rail.setAttribute('aria-valuenow', Math.round(p)); };
+      const count = () => window.bootStep(Math.min(70, 5 + 65 * performance.getEntriesByType('resource').filter((e) => e.initiatorType === 'script' || /\.js$/.test(e.name)).length / FILES));
+      count(); try { new PerformanceObserver(count).observe({ type: 'resource' }); } catch { /* eski tarayıcı: çubuk adımlarla ilerler */ }
+    })();
+  </script>
+  <canvas id="scene"></canvas>
+
+  <main id="menu" class="glass">
+    <h1>Parkur <br>Online</h1>
+    <div id="guestName">
+      <label class="field" for="name">İsmin</label>
+      <input id="name" type="text" placeholder="Oyuncu" autocomplete="off" spellcheck="false">
+    </div>
+    <fieldset>
+      <legend class="field">Rengin</legend>
+      <div id="colors"></div>
+    </fieldset>
+    <div id="squadPick" class="seg" role="group" aria-label="Takım"></div>
+    <p id="squadHint" class="sub" hidden></p>
+    <button id="quick" class="btn big">Hızlı oyna</button>
+    <div id="playPick"></div>
+    <div id="modeRow"><button id="weekly" class="btn second mode" type="button" hidden></button><button id="hideBtn" class="btn second mode" type="button" hidden><i>🙈</i><strong>Saklambaç</strong><small>Eşya kılığına gir, ebeden saklan.</small></button><button id="bossBtn" class="btn second mode" type="button" hidden><i>🐲</i><strong>Patron savaşı</strong><small>Birlikte dev patronu yenin. Tek başına da olur.</small></button><button id="nightBtn" class="btn second mode" type="button" hidden><i>🎉</i><strong>Mini oyunlar</strong><small>Arka arkaya kısa oyunlar, elenme yok.</small></button></div>
+    <div id="compRow" hidden>
+      <button id="ranked" class="btn second" type="button" hidden>Dereceli</button>
+      <button id="cup" class="btn second" type="button" hidden><strong id="cupName"></strong><small id="cupTime"></small></button>
+    </div>
+    <div class="split">
+      <div class="two">
+        <button id="learn" class="btn second" type="button">Alıştırma</button>
+        <button id="trial" class="btn second" type="button">Süre yarışı</button>
+      </div>
+      <div class="two">
+        <button id="create" class="btn second" type="button">Oda kur</button>
+        <button id="browse" class="btn second" type="button">Açık odalar</button>
+      </div>
+      <form id="joinForm">
+        <input id="code" type="text" placeholder="Oda kodu" aria-label="Oda kodu" autocomplete="off" spellcheck="false">
+        <button id="join" class="btn second">Katıl</button>
+      </form>
+    </div>
+    <button id="openApp" class="btn second" type="button" hidden>Uygulamada aç</button>
+    <p id="notice" hidden></p>
+    <p id="news" hidden></p>
+    <p id="error" role="alert"></p>
+    <a id="getApp" href="/indir" hidden>Windows uygulamasını indir</a>
+  </main>
+
+  <aside id="appCard" aria-label="Windows uygulaması" hidden>
+    <button class="x" type="button" aria-label="Kapat">✕</button>
+    <img alt="Parkur Online, Windows penceresinde" width="720" height="420">
+    <div>
+      <h2>Uygulamamız çıktı!</h2>
+      <p>Parkur Online artık bilgisayarında. Tek tıkla aç, arkadaşın çağırınca haberin olsun.</p>
+      <p class="gift">Hesabınla ilk girişte DJ kulaklığı hediye</p>
+      <p class="go"><a class="btn" href="/indir">Uygulamayı yükle</a><button class="btn second" type="button">Şimdi değil</button></p>
+    </div>
+  </aside>
+  <aside id="account" class="glass" aria-label="Hesap" hidden></aside>
+
+  <section id="panel" class="glass" tabindex="-1" aria-labelledby="panelTitle">
+    <header><h2 id="panelTitle"></h2><button id="panelClose" class="btn small" type="button">Kapat</button></header>
+    <div id="panelBody"></div>
+  </section>
+
+  <section id="sheet" class="glass" tabindex="-1" aria-labelledby="sheetTitle" hidden>
+    <header><h2 id="sheetTitle"></h2><button id="sheetClose" class="btn small" type="button">Kapat</button></header>
+    <div id="sheetBody"></div>
+  </section>
+
+  <div id="invite" class="glass" role="alertdialog" aria-labelledby="inviteText" hidden>
+    <strong id="inviteText"></strong>
+    <button id="inviteYes" class="btn small buy" type="button">Katıl</button>
+    <button id="inviteNo" class="btn small" type="button">Şimdi değil</button>
+  </div>
+
+  <section id="lobby" class="glass" aria-label="Lobi">
+    <header>
+      <div><span id="roomKind"></span><strong id="roomCode"></strong></div>
+      <button id="copy" class="btn small">Davet et</button>
+    </header>
+    <nav id="lobbyNav" aria-label="Hesap"></nav>
+    <p class="map"><span id="mapName"></span><span id="count"></span><button class="btn small foto" type="button">Fotoğraf</button><button id="yardBtn" class="btn small" type="button" hidden>Alanda koş</button></p>
+    <p id="ruleNote" hidden></p>
+    <div id="lobbyBody">
+    <ul id="players"></ul>
+    <div id="lobbyVoice" hidden></div>
+    <button id="call" class="btn small" type="button" hidden>Arkadaş çağır</button>
+    <div id="callList" hidden></div>
+    <div id="teamRow" class="named" hidden></div>
+    <div id="setup" hidden></div>
+    </div>
+    <button id="ready" class="btn">Hazırım</button>
+    <button id="start" class="btn go" type="button" hidden>Başlat</button>
+    <p id="lobbyHint"></p>
+    <button id="toQuick" class="btn buy" type="button" hidden>Hızlı oyuna geç</button>
+  </section>
+
+  <div id="hud">
+    <div id="track" class="glass" aria-hidden="true"><div id="dots"></div></div>
+    <div id="stats" class="glass"><span id="stageNo"></span><span id="twist" hidden></span><strong id="rank"></strong><span id="timer"></span></div>
+  </div>
+  <button id="retry" class="btn small" type="button">Baştan <kbd class="keyed" data-key="ready">R</kbd></button>
+  <div id="score" class="glass" hidden></div>
+  <button id="duoJoin" class="btn buy" type="button" hidden></button>
+  <div id="veil" role="status" hidden><p>Sen ebesin</p><strong id="veilLeft"></strong><span>Diğerleri eşya kılığında saklanıyor. Birazdan aramaya başlayacaksın.</span></div>
+  <div id="hideBar" class="glass" hidden><span id="hideText"></span><b id="hideLeft"></b></div>
+  <p id="hideKeys" class="glass"></p>
+  <div id="bossBar" hidden><div><strong id="bossName"></strong><b id="bossLives"></b></div><div class="hp"><i id="bossHp"></i></div></div>
+  <div id="modeBar" class="glass" hidden><span id="modeText"></span><b id="modeScore"></b></div>
+  <p id="modeKeys" class="glass" hidden></p>
+  <div id="flash" role="status" hidden></div>
+  <ul id="squad" class="glass" aria-label="Takımın" hidden></ul>
+  <div id="intro" class="glass" aria-live="polite">
+    <img id="introPic" alt="" width="480" height="270">
+    <p id="introStage"></p>
+    <h2 id="introMap"></h2>
+    <p id="introGoal"></p>
+    <p id="introTwist" hidden></p>
+    <p id="introSquad" hidden></p>
+    <p id="introQuota"></p>
+  </div>
+  <div id="call-fruit" class="glass" role="status" hidden><canvas id="fruitPic" width="112" height="112"></canvas><strong id="fruitText"></strong></div>
+  <div id="idle" role="alert" hidden></div>
+  <div id="held" role="alert" hidden><kbd data-key="jump">Boşluk</kbd> Zıpla, kurtul!</div>
+  <div id="touch" aria-hidden="true">
+    <div id="stick"><i></i></div>
+    <div id="tButtons">
+      <button id="tJump" type="button" tabindex="-1">Zıpla</button>
+      <button id="tDive" type="button" tabindex="-1">Dal</button>
+      <button id="tGrab" type="button" tabindex="-1">Tut</button>
+      <button id="tPush" type="button" tabindex="-1">İt</button>
+      <button id="tSay" type="button" tabindex="-1">İfade</button>
+      <button id="tTalk" type="button" tabindex="-1">Konuş</button>
+      <button id="tStaff" type="button" tabindex="-1">Özel</button>
+    </div>
+  </div>
+  <div id="glLost" role="alert" hidden>Görüntü bağlantısı koptu, yenileniyor…</div>
+  <div id="lesson" class="glass" role="status" hidden><div id="lessonText"></div><button id="lessonSkip" class="btn small" type="button">Geç</button></div>
+  <div id="wheel" class="glass" hidden><div id="wheelRing"></div><div id="wheelSay"></div></div>
+  <p id="keys" class="glass"><kbd data-key="move">WASD</kbd> koş <kbd data-key="jump">Boşluk</kbd> zıpla <kbd data-key="dive">F</kbd> dal <kbd data-key="grab">Q</kbd> tut <kbd data-key="push">E</kbd> it <kbd data-key="wheel">T</kbd> ifade <span class="staffKey"><kbd>X</kbd> özel</span> <kbd data-key="look">Fare</kbd> bak <span class="lob"><kbd data-key="ready">R</kbd> hazır</span></p>
+  <div id="spec" class="glass">
+    <button id="specPrev" class="btn small" type="button" aria-label="Önceki oyuncu">‹</button>
+    <span><strong id="specName"></strong><small id="specHint"></small></span>
+    <button id="specNext" class="btn small" type="button" aria-label="Sonraki oyuncu">›</button>
+    <button class="btn small foto" type="button">Fotoğraf</button>
+    <button class="btn small buy again" type="button">Yeni oyuna geç</button>
+    <button id="skip" class="btn small buy" type="button">Lobiye dön</button>
+  </div>
+  <div id="big" aria-live="assertive"></div>
+
+  <div id="replay"><p><span>Tekrar</span><strong id="replayTitle"></strong></p><button id="replaySkip" class="btn small" type="button">Geç</button></div>
+  <section id="roundEnd" class="glass" aria-label="Tur sonucu">
+    <h2 id="reTitle"></h2>
+    <p id="reSub"></p>
+    <ul id="reList"></ul>
+    <div id="reward2" aria-live="polite"></div>
+    <button class="btn small buy again" type="button">Yeni oyuna geç</button>
+    <button class="btn small foto" type="button">Fotoğraf</button>
+    <p id="reNext"></p>
+  </section>
+
+  <section id="podium" class="glass" aria-label="Sonuçlar">
+    <h2 id="podiumTitle"></h2>
+    <div id="steps"></div>
+    <p id="myRank"></p>
+    <div id="compResult" aria-live="polite"></div>
+    <div id="reward" aria-live="polite"></div>
+    <div class="pair"><button id="shareBtn" class="btn small" type="button">Paylaş</button><button class="btn small foto" type="button">Fotoğraf</button></div>
+    <p id="nextHint"></p>
+    <div id="trialEnd"><button id="trialAgain" class="btn big" type="button">Tekrar dene <kbd class="keyed" data-key="ready">R</kbd></button><div class="two"><button id="trialMaps" class="btn" type="button">Haritalar</button><button id="trialHome" class="btn" type="button">Ana ekran</button></div></div>
+    <div id="lessonEnd"><button id="lessonPlay" class="btn big" type="button">Hızlı oyna</button><button id="lessonHome" class="btn" type="button">Ana ekran</button></div>
+  </section>
+
+  <button id="more" class="btn small" type="button" aria-expanded="false" aria-controls="corner">Menü</button>
+  <div id="corner">
+    <button id="show" class="btn small" type="button">Gösteri<span class="keyed"> (G)</span></button>
+    <button id="leave" class="btn small">Odadan çık<span class="keyed"> (Esc)</span></button>
+    <button id="people" class="btn small" type="button">Oyuncular</button>
+    <button id="full" class="btn small" type="button">Tam ekran</button>
+    <button id="settings" class="btn small" type="button">Ayarlar</button>
+    <button id="mute" class="btn small" aria-pressed="false"></button>
+    <button id="quitApp" class="btn small" type="button" hidden>Oyundan çık</button>
+    <span id="net">Bağlanıyor…</span>
+  </div>
+  <dialog id="warning" aria-labelledby="warningTitle"><h2 id="warningTitle">Yetkililerden uyarı</h2><p id="warningText"></p><p class="sub" id="warningAt"></p><button class="btn go" type="button" id="warningOk">Okudum</button></dialog>
+  <div id="announce" class="glass" role="alert" hidden><strong id="announceText"></strong><button class="btn small" type="button" onclick="this.parentNode.hidden = true">Tamam</button></div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

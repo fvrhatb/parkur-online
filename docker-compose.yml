@@ -1,0 +1,40 @@
+# docker compose up -d  ->  http://localhost:3000
+services:
+  oyun:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PARKUR_PORT:-3000}:3000"
+    env_file:
+      - path: .env          # isteğe bağlı: Google girişi, ses aktarması gibi ayarlar
+        required: false
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: parkur_online
+      DB_USER: parkur
+      DB_PASSWORD: ${PARKUR_DB_SIFRE:-parkur}
+      YEREL_GIRIS: 1        # Google ayarlanınca kendiliğinden kapanır
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:            # veritabanı dışarıya açılmaz, yalnızca oyun ulaşır
+      MARIADB_DATABASE: parkur_online
+      MARIADB_USER: parkur
+      MARIADB_PASSWORD: ${PARKUR_DB_SIFRE:-parkur}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - veri:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  veri:
